@@ -1,0 +1,37 @@
+::highlight(terminal-untyped) {
+  color: transparent;
+  text-decoration-color: transparent;
+  text-shadow: none;
+}
+
+::highlight(terminal-caret) {
+  background-color: var(--accent);
+  color: var(--bg);
+}
+
+::highlight(terminal-waiting-caret) {
+  background-color: var(--accent);
+  color: transparent;
+}
+
+.scramble {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.scramble[data-scramble] .scramble-source,
+.scramble[data-scramble] .scramble-source * {
+  color: transparent;
+  text-decoration-color: transparent;
+}
+
+.scramble[data-scramble]::after {
+  content: attr(data-scramble) / '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  color: var(--accent);
+}
